@@ -1,0 +1,8 @@
+name = "README-Progression.md"
+filename = "README-Progression.md"
+side = "client"
+
+[download]
+url = "https://jakemotta.com/downloads/progression-survival/packwiz/releases/1.0.0-rc.28/README-Progression.md"
+hash-format = "sha256"
+hash = "e9466d2338d4140280e11f54e25458d4aca3475d43f774903e1e031182b6391c"

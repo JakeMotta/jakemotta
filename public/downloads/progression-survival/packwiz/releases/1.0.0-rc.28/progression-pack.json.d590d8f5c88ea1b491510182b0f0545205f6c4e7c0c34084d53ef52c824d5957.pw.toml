@@ -1,0 +1,8 @@
+name = "progression-pack.json"
+filename = "progression-pack.json"
+side = "client"
+
+[download]
+url = "https://jakemotta.com/downloads/progression-survival/packwiz/releases/1.0.0-rc.28/progression-pack.json"
+hash-format = "sha256"
+hash = "894f48079496cd82633ba038bb4bb4c79828dfd9835b328a14dd1398b6128a19"

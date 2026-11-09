@@ -2,6 +2,29 @@
   "pack": "Progression Survival",
   "releases": [
     {
+      "version": "1.0.0-rc.28",
+      "prerelease": true,
+      "published": "2026-11-09",
+      "minecraft": "1.21.1",
+      "neoforge": "21.1.264",
+      "java": 21,
+      "summary": "Progression refinements on top of RC27, with Journal 0.9.19. Update server and clients together.",
+      "notes": "/downloads/progression-survival/releases/1.0.0-rc.28/Release-Notes.md",
+      "checksums": "/downloads/progression-survival/releases/1.0.0-rc.28/SHA256SUMS.txt",
+      "client": {
+        "name": "Progression-Survival-1.0.0-rc.28.mrpack",
+        "url": "/downloads/progression-survival/releases/1.0.0-rc.28/Progression-Survival-1.0.0-rc.28.mrpack",
+        "bytes": 632445,
+        "sha256": "07cd7d72616773c864f052e8740f42ebbbfdbc85bcb7b30d6680855acdb88dd4"
+      },
+      "server": {
+        "name": "Progression-Survival-Server-1.0.0-rc.28.zip",
+        "url": "/downloads/progression-survival/releases/1.0.0-rc.28/Progression-Survival-Server-1.0.0-rc.28.zip",
+        "bytes": 624472,
+        "sha256": "97939881a79f9553837c50520df74e904ec12a0068585aa13fcf3084d781475a"
+      }
+    },
+    {
       "version": "1.0.0-rc.27",
       "prerelease": true,
       "published": "2026-11-08",

@@ -1,4 +1,15 @@
 {
+  "1.0.0-rc.28": {
+    "comparison": "Changes since RC27.",
+    "added": [],
+    "changed": [
+      "Iron Tools requires capturing cod, salmon and tropical fish in buckets. Existing captures count toward the three-species goal.",
+      "Completed tiers, earned unlocks and paid rewards are preserved."
+    ],
+    "removed": [
+      "Pufferfish from the Iron Tools requirement. The separate optional rod-fishing collection is unchanged."
+    ]
+  },
   "1.0.0-rc.27": {
     "comparison": "Changes since RC26.",
     "added": [],

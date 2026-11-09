@@ -1,0 +1,12 @@
+name = "Progression Survival"
+pack-format = "packwiz:1.1.0"
+version = "1.0.0-rc.27"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "22e1c082e391fe41fb85976b2f73033064eb69d72ebebe936f646fd0f6f9fdef"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.264"

@@ -1,4 +1,15 @@
 {
+  "1.0.0-rc.27": {
+    "comparison": "Changes since RC26.",
+    "added": [],
+    "changed": [
+      "Iron Tools can advance to Gold Tools while armor progression remains at Copper.",
+      "Existing progress, completed tiers and paid reward receipts are preserved."
+    ],
+    "removed": [
+      "The shield-crafting requirement from the Iron Tools checklist. Shields still unlock with Iron Armor access."
+    ]
+  },
   "1.0.0-rc.26": {
     "comparison": "Changes since RC24.",
     "added": [

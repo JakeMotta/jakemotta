@@ -1,24 +1,24 @@
 {
   "pack": "Progression Survival",
-  "version": "1.0.0-rc.26",
+  "version": "1.0.0-rc.27",
   "prerelease": true,
-  "published": "2026-11-06",
+  "published": "2026-11-08",
   "minecraft": "1.21.1",
   "neoforge": "21.1.264",
   "java": 21,
-  "summary": "Progression refinements on top of RC24, with Journal 0.9.19. Update server and clients together.",
-  "notes": "/downloads/progression-survival/releases/1.0.0-rc.26/Release-Notes.md",
-  "checksums": "/downloads/progression-survival/releases/1.0.0-rc.26/SHA256SUMS.txt",
+  "summary": "Remove the shield requirement from Iron Tools so armor progress does not block Gold Tools.",
+  "notes": "/downloads/progression-survival/releases/1.0.0-rc.27/Release-Notes.md",
+  "checksums": "/downloads/progression-survival/releases/1.0.0-rc.27/SHA256SUMS.txt",
   "client": {
-    "name": "Progression-Survival-1.0.0-rc.26.mrpack",
-    "url": "/downloads/progression-survival/releases/1.0.0-rc.26/Progression-Survival-1.0.0-rc.26.mrpack",
-    "bytes": 633007,
-    "sha256": "96dc9aa69a061f489c97005b67d3e59119eb457542b70418b0ccbf5ac558fad2"
+    "name": "Progression-Survival-1.0.0-rc.27.mrpack",
+    "url": "/downloads/progression-survival/releases/1.0.0-rc.27/Progression-Survival-1.0.0-rc.27.mrpack",
+    "bytes": 632473,
+    "sha256": "364afb64a281215002943c1a9e7732ccdc6c39bba53c4734657cdd03a0ae4be8"
   },
   "server": {
-    "name": "Progression-Survival-Server-1.0.0-rc.26.zip",
-    "url": "/downloads/progression-survival/releases/1.0.0-rc.26/Progression-Survival-Server-1.0.0-rc.26.zip",
-    "bytes": 625034,
-    "sha256": "199f7915e5b5242c3badce445d253d8f55442cff2d10233cabb99cd86dedc87d"
+    "name": "Progression-Survival-Server-1.0.0-rc.27.zip",
+    "url": "/downloads/progression-survival/releases/1.0.0-rc.27/Progression-Survival-Server-1.0.0-rc.27.zip",
+    "bytes": 624501,
+    "sha256": "281c3b5760b4edcad44d1b689ab50abed7ebc149d8a3f0ff720f9cc58b8a8a84"
   }
 }

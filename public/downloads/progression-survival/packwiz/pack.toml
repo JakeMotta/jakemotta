@@ -1,11 +1,11 @@
 name = "Progression Survival"
 pack-format = "packwiz:1.1.0"
-version = "1.0.0-rc.26"
+version = "1.0.0-rc.27"
 
 [index]
-file = "index-9a119ad94e4fa86b410aea152d37ac6d9381733283845b84ff34faf049dfc13c.toml"
+file = "index-22e1c082e391fe41fb85976b2f73033064eb69d72ebebe936f646fd0f6f9fdef.toml"
 hash-format = "sha256"
-hash = "9a119ad94e4fa86b410aea152d37ac6d9381733283845b84ff34faf049dfc13c"
+hash = "22e1c082e391fe41fb85976b2f73033064eb69d72ebebe936f646fd0f6f9fdef"
 
 [versions]
 minecraft = "1.21.1"

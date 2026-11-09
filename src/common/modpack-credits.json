@@ -1,11 +1,11 @@
 {
-  "approved": "1.0.0-rc.26",
-  "latest": "1.0.0-rc.26",
+  "approved": "1.0.0-rc.27",
+  "latest": "1.0.0-rc.27",
   "releases": [
     {
-      "version": "1.0.0-rc.26",
-      "manifestSha256": "5ef22173e556409775ee42f6a80d193de4af6f8ee1d31095aa639fb7b8beeea5",
-      "serverSha256": "199f7915e5b5242c3badce445d253d8f55442cff2d10233cabb99cd86dedc87d",
+      "version": "1.0.0-rc.27",
+      "manifestSha256": "19051ae4f9f92313d0286b659862bdb751924385abca58748f634b796929d4c7",
+      "serverSha256": "281c3b5760b4edcad44d1b689ab50abed7ebc149d8a3f0ff720f9cc58b8a8a84",
       "mods": [
         {
           "name": "Architectury API",

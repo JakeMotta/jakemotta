@@ -505,143 +505,143 @@
   "commits": [
     {
       "project": "jakemotta.com",
-      "hash": "420ce27",
+      "hash": "cfc0259",
       "date": "2026-11-06T11:33:08-07:00",
       "subject": "Simplify Minecraft setup with Choose your route layout",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/420ce27d2c5eae2a75efc93cdbfb476ec5cc04b0"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/cfc02594e207c00125043a3c60d4c03b892e4298"
     },
     {
       "project": "jakemotta.com",
-      "hash": "311f82c",
+      "hash": "5d52f7f",
       "date": "2026-11-06T11:23:12-07:00",
       "subject": "Keep scrollbar arrows off rounded corners and calm the hover shadows",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/311f82cf5e36d213e95fabff053eda4df69b1885"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/5d52f7f4370f94683a8c97d54115533ce2059fd2"
     },
     {
       "project": "jakemotta.com",
-      "hash": "fd6c8a2",
+      "hash": "fcd11fc",
       "date": "2026-11-06T10:53:28-07:00",
       "subject": "Take out the particle snow behind the board",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/fd6c8a28090eed615c5e87fc62ab35d9e11dc0f8"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/fcd11fcbb3aa2974134b6e02665ec16447b13f33"
     },
     {
       "project": "jakemotta.com",
-      "hash": "4890e37",
+      "hash": "ecb9cf4",
       "date": "2026-11-05T23:21:13-07:00",
       "subject": "Document the second performance pass",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/4890e37922f0ad3521f7ba83853b154005fe7124"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/ecb9cf43da0d1820a4496e2b2fab65263bee5848"
     },
     {
       "project": "jakemotta.com",
-      "hash": "96d59e4",
+      "hash": "0bbbae4",
       "date": "2026-11-05T23:17:19-07:00",
       "subject": "Halve what each step of the hue costs the board",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/96d59e44260f0d20f818dcf9c8e64764b3c07559"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/0bbbae4ddf8e4f58c28313a458df31b091e9a998"
     },
     {
       "project": "jakemotta.com",
-      "hash": "8ebde4a",
+      "hash": "257a946",
       "date": "2026-11-05T13:33:58-07:00",
       "subject": "Count the dev log's numbers from everywhere Jake contributes, TYB included",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/8ebde4ac94574bf85dabb21ed1a861e85c2ce401"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/257a9466fc3a5e44f38372a74cc776696baee967"
     },
     {
       "project": "jakemotta.com",
-      "hash": "432162f",
+      "hash": "945c30f",
       "date": "2026-11-04T17:25:05-07:00",
       "subject": "Publish RC21 personal settings and private player locator",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/432162fcfd06464bbdcd830e2a312f4b2f9e4f0c"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/945c30f87ebb3f1fc14018664e4d80fee0703a2b"
     },
     {
       "project": "jakemotta.com",
-      "hash": "1fded54",
+      "hash": "14da4b7",
       "date": "2026-11-04T12:33:58-07:00",
       "subject": "Publish RC20 gravestones and approve matching client updates",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/1fded545510d9df99090c21a9f680605da2b93a9"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/14da4b71ed8b0f5761f76b9bf96bb78acb40efe2"
     },
     {
       "project": "jakemotta.com",
-      "hash": "9cf2770",
+      "hash": "7137c64",
       "date": "2026-11-04T11:39:57-07:00",
       "subject": "Publish RC19 progression and bounty release",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/9cf2770f6c0f5182e14e8f0504e2d834e8484bee"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/7137c6461f83301ca1f3df852e612e15b5a54d35"
     },
     {
       "project": "jakemotta.com",
-      "hash": "9be23c0",
+      "hash": "4932bf3",
       "date": "2026-11-03T12:39:12-07:00",
       "subject": "Unify Minecraft cards and animate themed dialogs",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/9be23c0c9cf09fe8b45a2771b94ed153857af43f"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/4932bf38f3fde1a2b48f5c28ffa502500b7b54df"
     },
     {
       "project": "jakemotta.com",
-      "hash": "ce9da16",
+      "hash": "d1dba32",
       "date": "2026-11-03T01:10:59-07:00",
       "subject": "Keep overview tests aligned with generated mod credits",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/ce9da166e1fc6a64d5ece2c9dea9538f042cc563"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/d1dba325683c037b4fa7533b7bdae65c2bfd876b"
     },
     {
       "project": "jakemotta.com",
-      "hash": "2396176",
+      "hash": "a8d71b3",
       "date": "2026-11-03T01:08:45-07:00",
       "subject": "Fit Minecraft overview on one screen with paged dialogs",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/2396176280fe2a45e0be5e974aa785ce899f3d86"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/a8d71b39d21af99d45389a0cfca55ec24ff5eca4"
     },
     {
       "project": "jakemotta.com",
-      "hash": "d095b25",
+      "hash": "15a1855",
       "date": "2026-11-02T18:57:50-07:00",
       "subject": "Clarify Minecraft player setup and hosting with generated mod credits",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/d095b25b9bc5866158d853e11658aee01d65077c"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/15a1855909432048560e76abb33341049be33b43"
     },
     {
       "project": "jakemotta.com",
-      "hash": "fe8b636",
+      "hash": "705bafc",
       "date": "2026-11-02T18:35:37-07:00",
       "subject": "Publish shared-harvest release and matching server-approved client",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/fe8b63682942f078feed8e8c7084eb14d846ccd1"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/705bafc3e36b01aa2105c908067d42415229b969"
     },
     {
       "project": "jakemotta.com",
-      "hash": "367ea05",
+      "hash": "ddf2e5f",
       "date": "2026-11-02T13:46:00-07:00",
       "subject": "Clarify automatic and manual Minecraft downloads",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/367ea05842526f2a581685e822cbe4d27dc200f4"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/ddf2e5f023afd938846291d96f04c8ad80049945"
     },
     {
       "project": "jakemotta.com",
-      "hash": "be17618",
+      "hash": "7ddfc8d",
       "date": "2026-11-02T12:49:08-07:00",
       "subject": "Protect generated updater checksums from formatting [skip ci]",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/be176186d9d53b12af7fc7248b7e621233457e42"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/7ddfc8db8972651f1677ab727210c87697a15d3b"
     },
     {
       "project": "jakemotta.com",
-      "hash": "f467d27",
+      "hash": "906c941",
       "date": "2026-11-02T12:45:44-07:00",
       "subject": "Publish server-compatible automatic Prism updates",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/f467d274365695424259c29ce1be777f2f90873d"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/906c9414b6e181b2bf99a5783d4fc991f85b8b8e"
     },
     {
       "project": "jakemotta.com",
-      "hash": "85dd55e",
+      "hash": "45122e8",
       "date": "2026-11-01T11:53:44-07:00",
       "subject": "Restore bullets in Minecraft changelog dialogs",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/85dd55e46b14cfac7ebb64afa0bac9b3b7152c75"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/45122e86bed4e8311c8f5832d973ba4b4e187455"
     },
     {
       "project": "jakemotta.com",
-      "hash": "eb34ea3",
+      "hash": "7622102",
       "date": "2026-11-01T01:59:02-06:00",
       "subject": "Publish progression expansion and date Minecraft archive rows",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/eb34ea3e361cfb243ec370c7ab6ff639312e07c8"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/76221027d00fe1480e8d5e7c326741cff8a35321"
     },
     {
       "project": "jakemotta.com",
-      "hash": "87ae39f",
+      "hash": "d7ca685",
       "date": "2026-10-31T20:32:51-06:00",
       "subject": "Show readable Minecraft changelogs and simplify release links",
-      "url": "https://github.com/JakeMotta/jakemotta/commit/87ae39f56016b40cb4a721096a5938a3fe37592e"
+      "url": "https://github.com/JakeMotta/jakemotta/commit/d7ca685bf0037a4e4c784ff301fe5eb75002a946"
     }
   ],
   "github": {

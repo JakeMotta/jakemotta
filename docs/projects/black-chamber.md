@@ -4,7 +4,7 @@ Members, programs and events for the Silicon Valley Black Chamber of Commerce, a
 
 ## Where it came from
 
-The site was in this repo under `public/projects/BlackChamber/` until commit `f1266f1` deleted it. It was restored from commit `916adc1` on 2026-10-26, **only in part**, into `public/projects/black-chamber/` (3 MB).
+The site was in this repo under `public/projects/BlackChamber/` until commit `dc3cf98` deleted it. It was restored from commit `eceba92` on 2026-10-26, **only in part**, into `public/projects/black-chamber/` (3 MB).
 
 **Restored:** the six main pages (`index`, `AboutUs`, `Members`, `Programs&Services`, `Calendar`, `Donating`) as `.php`, their partials and stylesheets in `files/`, the 52 images they use, the Radio Show page (`radioshow/`, with only the stylesheets, scripts and images it uses), and `juneteenth/bg.png`, which a stylesheet references.
 
@@ -15,7 +15,7 @@ The site was in this repo under `public/projects/BlackChamber/` until commit `f1
 - `template_3-11-15.rar`, `template.html`, `underConstruction.html`, `stats.PNG`, `_notes`, and the old root `AboutUs.html`. The converter now writes a new `AboutUs.html` at that path.
 - The Radio Show's PHP mail handlers (`form_process.php`, `form_check.php`, `form_throttle.php`, `form-u241690.php`) and its unused CSS and images.
 
-The `myAdmin` database password is still in the repo's history at `916adc1`. The fix is changing it, not deleting files.
+The `myAdmin` database password is still in the repo's history at `eceba92`. The fix is changing it, not deleting files.
 
 ## Preview
 

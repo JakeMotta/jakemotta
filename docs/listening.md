@@ -135,7 +135,7 @@ The YouTube player is a cross-origin frame, so the site's analyser can't hear it
 >   - Jake's PC, as a scheduled task.
 >   - TapSlayDie's VM, which has a reserved IP; Jake signs in through it once. The catch: a full Google session sits on an internet-facing box.
 >   - No sync at all: Google Takeout exports imported by hand with `import_takeout.py`, which needs no sign-in.
-> - **The workflow is gone.** `.github/workflows/ytmusic-sync.yml` was removed on 2026-10-26, so the schedule stops once that change is on `master`. Restore it from commit `da6456f` if the sync comes back.
+> - **The workflow is gone.** `.github/workflows/ytmusic-sync.yml` was removed on 2026-10-26, so the schedule stops once that change is on `master`. Restore it from commit `cf0c034` if the sync comes back.
 > - **Left behind, now unused:**
 >   - `setup_secrets.py`, which only fits the OAuth route;
 >   - the published "jakemotta" OAuth app in Google Cloud;

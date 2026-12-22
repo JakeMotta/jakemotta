@@ -19,7 +19,7 @@ The story's site cards open them there, and Escape returns to the story.
 
 `public/projects/ambii/` is the static landing page, copied from the `JakeMotta/ambii_landing_page` repository at commit `41bff74` (2018-10-05). Only the files the page serves are here; its SCSS and gulp sources stay in that repo (`SOURCE.txt` says the same). It runs as-is, with no conversion. The story page links to it as `../index.html`; nothing outside `story/` was changed when the story page was added.
 
-`public/projects/pistol-art/files/` happens to hold an unrelated compiled build of the Ambii web app (React, Auth0, the `hola.ambii.io` API). It isn't wired up to anything, and the preview doesn't use it.
+`public/projects/pistol-art/files/` used to hold an unrelated compiled build of the Ambii web app (React, Auth0, the `hola.ambii.io` API). It wasn't wired up to anything, and it was removed from the repo and its history on 2026-12-22 ([pistol-art.md](pistol-art.md#kept-but-never-published)).
 
 ### The story page (`story/`)
 

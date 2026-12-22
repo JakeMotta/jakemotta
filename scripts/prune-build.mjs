@@ -5,8 +5,9 @@
 //
 // - pistol-art/myAdmin: the old CouchCMS admin, with its database settings.
 // - the Ambii build in pistol-art/files: a compiled Ambii web app whose source
-//   maps hold Ambii's private source, plus an old scraper's notes. Pistol Art's
-//   own files beside them (its CSS, scripts, partials and pdfs/) stay.
+//   maps held Ambii's private source, plus an old scraper's notes. They were
+//   removed from the repo on 2026-12-22; this stays in case they come back.
+//   Pistol Art's own files beside them (its CSS, scripts and pdfs/) stay.
 // - every .php under projects/: the PHP sites are published as the static
 //   .html pages scripts/convert-php-sites.mjs writes beside them, and the
 //   originals include mail handlers that would send real email.

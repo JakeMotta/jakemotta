@@ -8,7 +8,7 @@ Jake's 2017 redesign of the Silicon Valley Black Chamber of Commerce site, built
 
 The pages link to each other at `scbc01.businesscatalyst.com`, the Adobe Business Catalyst staging address the site was built on. Some sections are unfinished. The media kit's "Low Cost Office Rental", for example, still says "Carl to add text to this portion!".
 
-**How it relates to the old `muse/` folder.** The 2015 site's folder once held a `muse/` folder (230 MB, deleted in `f1266f1`, left out on purpose when the 2015 site was restored). That folder was a pile of dated Muse exports of this same redesign, from `1-26-2016` to `8-3-2017`, with the `.muse` source files. This zip is a later, final export from three weeks after the last of them. The pages match the `8-3-2017` export, except that `catalog.html` and `member_type.html` are gone and two empty `login.html` and `dashboard.html` shells were added. So the preview is built from this zip, and `muse/` stays out.
+**How it relates to the old `muse/` folder.** The 2015 site's folder once held a `muse/` folder (230 MB, deleted in `dc3cf98`, left out on purpose when the 2015 site was restored). That folder was a pile of dated Muse exports of this same redesign, from `1-26-2016` to `8-3-2017`, with the `.muse` source files. This zip is a later, final export from three weeks after the last of them. The pages match the `8-3-2017` export, except that `catalog.html` and `member_type.html` are gone and two empty `login.html` and `dashboard.html` shells were added. So the preview is built from this zip, and `muse/` stays out.
 
 Copied into `public/projects/black-chamber-2017/` (40 MB in all, 475 files; the export itself is 34 MB):
 - 36 pages. Each has an `X.static.html` copy written by the converter (6.5 MB each set).

@@ -4,7 +4,7 @@
 
 The page serves both players and self-hosters. Download separates Jake’s server-approved auto-update Prism ZIP from the latest published manual client; these versions can differ. Download sections use their card’s full inner width without nested padded cards. The server card links the latest release’s verified ZIP and checksums. Older release rows retain their immutable client URLs, dates and in-page changelogs.
 
-The overlay is the "Choose your route" board (420ce27, 2026-11-06). Two route buttons, **Start playing** and **Host a server**, swap the panel under them: three setup steps with the automatic ZIP, or the server and matching client downloads. Under the panel, three buttons open the Playing guide, Manual releases & change logs and Mod credits inside the overlay; each has an icon and a line on what's inside, and the credits line counts the mods. The **What's new** tile shows the newest release. An "Every time you play" bar closes the board.
+The overlay is the "Choose your route" board (cfc0259, 2026-11-06). Two route buttons, **Start playing** and **Host a server**, swap the panel under them: three setup steps with the automatic ZIP, or the server and matching client downloads. Under the panel, three buttons open the Playing guide, Manual releases & change logs and Mod credits inside the overlay; each has an icon and a line on what's inside, and the credits line counts the mods. The **What's new** tile shows the newest release. An "Every time you play" bar closes the board.
 
 ### One board on every desktop (2026-11-06)
 

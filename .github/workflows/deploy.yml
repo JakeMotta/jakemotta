@@ -272,6 +272,11 @@ jobs:
               printf "put -O %s ./build/projects/ambii-business/%s\n" "$(dirname "$ambii/$file")/" "$file"
             done
 
+            # Refuses the old Ambii app's files, which are still on the server.
+            # prune-build.mjs writes it, and it replaces that app's own
+            # .htaccess, which a compare by size could mistake for it.
+            printf "put -O %s ./build/projects/pistol-art/files/.htaccess\n" "${target%/}/projects/pistol-art/files/"
+
             # Asteroids' game data is re-exported under the same name, and the
             # 2026-10-27 re-export (sharper rendering) came out exactly the
             # same length as the one before it. It's under 1 MB, so it goes

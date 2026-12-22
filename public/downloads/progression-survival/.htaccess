@@ -4,6 +4,8 @@ AddType application/x-modrinth-modpack+zip .mrpack
 
 <IfModule mod_rewrite.c>
 	RewriteEngine On
+	RewriteCond %{HTTP:X-Forwarded-Proto} =http
+	RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 	RewriteRule ^latest\.mrpack$ /downloads/progression-survival/releases/1.0.0-rc.28/Progression-Survival-1.0.0-rc.28.mrpack [R=302,L]
 	RewriteRule ^latest-server\.zip$ /downloads/progression-survival/releases/1.0.0-rc.28/Progression-Survival-Server-1.0.0-rc.28.zip [R=302,L]
 </IfModule>

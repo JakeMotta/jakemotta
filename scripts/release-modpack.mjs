@@ -196,6 +196,8 @@ AddType application/x-modrinth-modpack+zip .mrpack
 
 <IfModule mod_rewrite.c>
 \tRewriteEngine On
+\tRewriteCond %{HTTP:X-Forwarded-Proto} =http
+\tRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 \tRewriteRule ^latest\\.mrpack$ ${latest.client.url} [R=302,L]
 \tRewriteRule ^latest-server\\.zip$ ${latest.server.url} [R=302,L]
 </IfModule>

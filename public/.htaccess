@@ -11,6 +11,18 @@
 # /projects/ inherit this unless their own .htaccess sets Options.
 Options -Indexes
 
+# Security headers for everything the host serves, /projects/ and /downloads/ included. HSTS makes a browser
+# that has been here once use https from then on; it's left off subdomains because cPanel's aren't all https.
+# Only this site may put its pages in a frame, which the project viewer does. nosniff stops a file being run
+# as something other than its declared type.
+<IfModule mod_headers.c>
+	Header always set Strict-Transport-Security "max-age=31536000"
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Content-Security-Policy "frame-ancestors 'self'"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
 # How long browsers and Cloudflare may keep a file. The app's own bundles have a hash of their contents in their
 # names, so a name never changes what it holds and it can be kept for good; without this, Cloudflare gave the
 # scripts four hours, and a visitor back the next day downloaded them all again. Only names with a hash match,
@@ -28,6 +40,13 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 	RewriteBase /
+
+	# Plain http goes to https. Cloudflare answers visitors and passes on which one they used, so this can't
+	# loop. A folder whose own .htaccess turns the rewrite engine on doesn't inherit this rule, so the modpack
+	# folders repeat it. Certificate renewal checks have to work over http.
+	RewriteCond %{HTTP:X-Forwarded-Proto} =http
+	RewriteCond %{THE_REQUEST} !\s/\.well-known/acme-challenge/
+	RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 	# The standalone sites under /projects/ are not part of this app. They are
 	# plain files with rewrite rules of their own. Modpack downloads also have

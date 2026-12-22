@@ -109,7 +109,7 @@ export function publishPackwiz({ sourceDir, packRepoRoot, approveServerDir, dryR
         const approved = { version, journal: report.journal, minecraft: report.minecraft, neoforge: report.neoforge, java: report.java, starter: { ...report.starter, url: `${DIR}/releases/${version}/${report.starter.name}` }, guide: `${DIR}/Install-and-Update.md`, feed: `${DIR}/pack.toml` };
         const files = {
             'Install-and-Update.md': GUIDE,
-            '.htaccess': `# Approved client channel; versioned payloads are immutable.\nAddType text/plain .toml\n<IfModule mod_headers.c>\n  <FilesMatch "^(pack\\.toml|current\\.json|Install-and-Update\\.md)$">\n    Header always set Cache-Control "no-store"\n  </FilesMatch>\n</IfModule>\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteRule ^latest-prism\\.zip$ ${approved.starter.url} [R=302,L]\n</IfModule>\n`,
+            '.htaccess': `# Approved client channel; versioned payloads are immutable.\nAddType text/plain .toml\n<IfModule mod_headers.c>\n  <FilesMatch "^(pack\\.toml|current\\.json|Install-and-Update\\.md)$">\n    Header always set Cache-Control "no-store"\n  </FilesMatch>\n</IfModule>\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTP:X-Forwarded-Proto} =http\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]\n  RewriteRule ^latest-prism\\.zip$ ${approved.starter.url} [R=302,L]\n</IfModule>\n`,
             'current.json': JSON.stringify(approved, null, 2) + '\n',
             'pack.toml': channelManifest(readFileSync(join(candidate, 'pack.toml'), 'utf8'), report.indexHash),
         };

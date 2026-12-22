@@ -183,6 +183,13 @@ Pushing to `master` deploys (`.github/workflows/deploy.yml`), which happens only
 
 Hosting is Namecheap shared hosting (cPanel user `jakedufc`), served by LiteSpeed, which reads Apache `.htaccess` files. `public/.htaccess` sends unknown paths to `index.html` so client-side routes such as `/home` survive a refresh, and it excludes `/projects/` so the standalone sites keep their own rewrite rules. It also turns folder listings off (`Options -Indexes`, since 2026-10-28): until then `/projects/`, `/images/`, `/music/` and `/downloads/` listed every file on the server. A new top-level route needs no server change; a new directory of static files that must bypass the SPA does.
 
+**Security rules (2026-12-22, after an audit Jake asked for).**
+
+- `public/.htaccess` sends plain http to https and sets the security headers (HSTS for a year, `nosniff`, this site only in frames, referrer policy) on everything the host serves. A folder whose own `.htaccess` turns the rewrite engine on doesn't inherit the redirect, so the two modpack folders repeat it, in their files and in `release-modpack.mjs` and `publish-packwiz.mjs`, which rewrite them.
+- HSTS can't be taken back quickly: browsers that have visited refuse plain http for a year, so https has to keep working.
+- The old Ambii files still on the server are refused by an `.htaccess` that `prune-build.mjs` writes into `build/projects/pistol-art/files/`, uploaded on every deploy. Blocking isn't deleting: they still need moving to the Trash, and their source maps are still in this public repo.
+- GitHub secret scanning and push protection are on. A push that holds a key is refused; take the key out rather than bypassing it.
+
 **`public/privacy.html`** is a standalone page at `jakemotta.com/privacy.html`, outside the app. The "jakemotta" Google OAuth app behind the YouTube Music sync names it as its privacy policy, with `https://jakemotta.com` as its home page; Google requires both to keep the app published. So keep it at that path, and update it when the site or the sync starts handling visitors' data differently.
 
 ## Kept and removed files

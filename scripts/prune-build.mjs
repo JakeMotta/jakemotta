@@ -11,7 +11,7 @@
 //   .html pages scripts/convert-php-sites.mjs writes beside them, and the
 //   originals include mail handlers that would send real email.
 
-import { existsSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +30,20 @@ const AMBII_FILES = ['static', '.htaccess', 'index.html', 'asset-manifest.json',
 for (const name of AMBII_FILES) rmSync(join(AMBII_BUILD, name), { recursive: true, force: true });
 if (existsSync(AMBII_BUILD)) {
     for (const name of readdirSync(AMBII_BUILD)) if (name.startsWith('precache-manifest.')) rmSync(join(AMBII_BUILD, name));
+    // The first deploy uploaded those files and no deploy deletes anything, so they stay on the server until
+    // they're moved to the Trash by hand. This takes the place of Ambii's own .htaccess there and refuses them.
+    // The deploy uploads it every time.
+    writeFileSync(
+        join(AMBII_BUILD, '.htaccess'),
+        `# Written by scripts/prune-build.mjs: refuses the old Ambii app's files.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule ^(index\\.html)?$ - [F]
+	RewriteRule ^static(/|$) - [F]
+	RewriteRule ^(asset-manifest\\.json|manifest\\.json|precache-manifest\\..*|service-worker\\.js|favicon\\.ico|icon\\.png|README\\.md|requirements\\.txt)$ - [F]
+</IfModule>
+`,
+    );
 }
 
 let removed = 0;

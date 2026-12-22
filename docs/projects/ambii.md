@@ -106,12 +106,14 @@ Jake approved these on 2026-10-29: the 2018 wireframes and clickable prototype, 
 
 ### The 2019 sites as they run
 
-Both run on a static host, with no 404s from the story page itself. Fixes go through a converter entry in `scripts/convert-php-sites.mjs`, never by editing the copies. Only one fix was made; everything else that's broken or live is as it was in 2019.
+Both run on a static host, with no 404s from the story page itself. Fixes go through a converter entry in `scripts/convert-php-sites.mjs`, never by editing the copies. Only two fixes were made: the Mailchimp form below, and the missing images on Your Music. Everywhere., which are added files, not edits. Everything else that's broken or live is as it was in 2019.
 - **Join the Party!**
   - **Mailchimp form, switched off:** its subscribe form posted, through `js/main.js`, to the template's own demo Mailchimp list (`facebook.us8.list-manage.com`, the URL its `readme.txt` gives), not Ambii's, so a visitor's address would have gone to a stranger. The converter's `ambii/story/sites/2019-02` entry writes `index.static.html` with the form renamed (`mc-form-off`, `onsubmit="return false"`), so `main.js` never binds it. The story page links to that copy.
   - **Hotlinks and dead links:** the hero animation is hotlinked from `media0.giphy.com`, and "Party On!" goes to `http://www.beta.ambii.io`.
 - **Your Music. Everywhere.** (`alora/`)
-  - **Missing images:** four were already missing from the saved folder, so they 404: `images/1920x920.jpg`, `1920x572.jpg` and `1920x415.jpg` from `css/theme.css`, and `images/background/bg-whychoose.png`.
+  - **Missing images, filled in on 2026-12-22:** four were already missing from the saved folder and gave 404s. The originals weren't found on this Mac or in the repository's history.
+    - `images/background/bg-whychoose.png` (the music note by the FAQ on the home and FAQ pages) is a copy of `images/bg-whychoose.png`, the same-named file that did survive. `css/theme.css` puts it behind the questions on a wide screen and below them on a phone.
+    - `images/1920x920.jpg`, `1920x572.jpg` and `1920x415.jpg` (the backgrounds of the features, testimonial and footer sections, from `css/theme.css`) are plain white stand-ins, not the originals. The sections showed the white page through the gap before, so they look the same.
   - **Contact page:** `contact.html` throws `$(...).validate is not a function` (it never loads `jquery.validate.js`), so its contact form isn't bound to its handler and submits as a GET to itself.
   - **Newsletter forms:** they have no `action`, so they POST to the page they're on.
   - **Nothing leaves the site:** none of these forms sends data anywhere but jakemotta.com, because the PHP handlers were left out.

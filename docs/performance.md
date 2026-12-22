@@ -48,7 +48,7 @@ The board with music playing costs what it did: its frames all go to the visuali
 
 That the animations are the same was checked, not assumed: every `transition`, `animation` and `will-change` the browser computed on eight screens, every motion rule in the stylesheets, and the hue's speed and steps matched the old build, and screenshots with the covered tiles skipped and drawn matched at five window sizes, to within a rounding step in three pixels.
 
-What the second pass found and left for Jake to decide, still open for the songs: the songs are the heaviest download by far (`public/music/` is 142 MB; `stepping_clouds.mp3` is 22 MB at 320 kbps and `super_bitch.wav` 20 MB for about a minute, uncompressed). (It also found the board loading full 960×720 card images, fixed in the third pass.)
+What the second pass found and left for Jake to decide (on 2026-12-22 he chose to leave `super_bitch.wav` as it is, so don't convert it unless he asks): the songs are the heaviest download by far (`public/music/` is 142 MB; `stepping_clouds.mp3` is 22 MB at 320 kbps and `super_bitch.wav` 20 MB for about a minute, uncompressed). (It also found the board loading full 960×720 card images, fixed in the third pass.)
 
 To measure again: build, serve `build/` with any static server that falls back to `index.html`, and drive Chrome through the DevTools protocol: `Performance.enable`, then compare `Performance.getMetrics` (`TaskDuration`, `ScriptDuration`, `RecalcStyleDuration`) before and after a few seconds on the board, after "Play with sound", and with an overlay open. Compare two builds at full speed, run in turns: with `Emulation.setCPUThrottlingRate` at 4 both versions keep the thread nearly full, which hides the difference (about 97% before against 87–94% after).
 

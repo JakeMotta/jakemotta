@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { MdPause, MdPlayArrow, MdSkipNext } from 'react-icons/md';
 import { useAudioStore } from '../../../store/audio';
 import { findTrack } from '../../../common/music';
+import { followPlayhead } from '../../../common/playhead';
 import { CoverArt } from '../cover-art';
 import { EqBars } from '../eq-bars';
 import { VolumeControl } from '../volume-control';
@@ -16,7 +17,6 @@ const ProgressRing = () => {
     const fillRef = useRef<SVGCircleElement>(null);
 
     useEffect(() => {
-        let frame = 0;
         let shown = '';
         const tick = () => {
             const media = useAudioStore.getState().media();
@@ -26,10 +26,8 @@ const ProgressRing = () => {
                 fillRef.current.style.strokeDashoffset = offset;
                 shown = offset;
             }
-            frame = requestAnimationFrame(tick);
         };
-        frame = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(frame);
+        return followPlayhead(tick);
     }, []);
 
     return (
@@ -65,12 +63,12 @@ export const MiniPlayer = ({ className = '', volume = 'up', collapsed = false, o
         <div className={`mini-player${collapsed ? ' mini-player--collapsed' : ''}${collapsed && open ? ' mini-player--open' : ''} ${className}`}>
             {collapsed ? (
                 <button type='button' className='mini-player__disc' aria-label={open ? 'Hide the music controls' : 'Show the music controls'} aria-expanded={open} onClick={onToggle}>
-                    <CoverArt track={track} className='mini-player__cover' />
+                    <CoverArt small track={track} className='mini-player__cover' />
                     <ProgressRing />
                 </button>
             ) : (
                 <span className='mini-player__disc'>
-                    <CoverArt track={track} className='mini-player__cover' />
+                    <CoverArt small track={track} className='mini-player__cover' />
                 </span>
             )}
             <EqBars className='mini-player__eq' />

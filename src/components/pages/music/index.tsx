@@ -53,7 +53,7 @@ export const MusicLibrary = () => {
             <li key={item.url}>
                 <MusicRow
                     rank={i + 1}
-                    art={<CoverArt track={item} />}
+                    art={<CoverArt small track={item} />}
                     title={item.title}
                     meta={meta}
                     description={item.description}
@@ -95,7 +95,7 @@ export const MusicLibrary = () => {
                     {upNext.map((next) => (
                         <li key={next.url}>
                             <button type='button' className='library__next-row' onClick={() => setAudioUrl(next.url)}>
-                                <CoverArt track={next} className='library__next-cover' />
+                                <CoverArt small track={next} className='library__next-cover' />
                                 <span className='library__next-name'>{next.title}</span>
                                 <span className='library__next-year'>{next.date}</span>
                             </button>

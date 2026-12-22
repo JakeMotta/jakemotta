@@ -28,6 +28,19 @@
     initial-value: hsl(0, 45%, 15%);
 }
 
+// The two accents move with the hue too, so they're typed for the same reason
+@property --color-accent-1 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: hsl(120, 40%, 60%);
+}
+
+@property --color-accent-2 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: hsl(240, 40%, 60%);
+}
+
 /* 
 
 This setup ensures:

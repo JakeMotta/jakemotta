@@ -138,7 +138,7 @@ export const FeaturedTile = () => {
 
     return (
         <Link className='tile tile-feat' to={`/project/${project.id}`}>
-            <ProjectImage project={project} className='tile-feat__image' />
+            <ProjectImage eager project={project} className='tile-feat__image' sizes='(max-width: 639px) 100vw, (max-width: 1919px) 420px, 34vw' />
             <span className='tile-feat__badge'>Newest</span>
             <span className='tile-feat__arrow' aria-hidden>
                 <FiArrowUpRight />
@@ -195,7 +195,7 @@ export const ProjectsTile = () => (
             {homeProjectList.slice(1).map((project) => (
                 <li key={project.id}>
                     <Link className='project-thumb' to={`/project/${project.id}`}>
-                        <ProjectImage project={project} className='project-thumb__image' />
+                        <ProjectImage project={project} className='project-thumb__image' sizes='(max-width: 639px) 45vw, 288px' />
                         <span className='project-thumb__label'>
                             <span className='project-thumb__name'>{project.title}</span>
                             <span>{project.date}</span>

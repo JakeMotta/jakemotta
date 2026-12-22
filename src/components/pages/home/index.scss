@@ -40,6 +40,12 @@ $phone: 639px;
         transform: scale(0.985);
     }
 
+    // A tile that's wholly under an open overlay's panel (use-covered-tiles.ts): the browser skips what's inside it,
+    // and keeps its layout and scroll for when the overlay closes
+    .tile[data-covered] {
+        content-visibility: hidden;
+    }
+
     // Before the visitor picks sound or silence, everything but the Now Playing tile waits
     &--waiting .tile:not(.tile-now) {
         filter: saturate(0.4) blur(1.5px);

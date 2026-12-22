@@ -119,6 +119,7 @@ Card images are screenshots of each running preview, taken by `yarn projects:scr
 ```bash
 yarn projects:screenshot              # every project
 yarn projects:screenshot cs160 ambii  # just these
+yarn images:small                     # then the small copies the thumbnails use
 ```
 
 **After a deploy, Cloudflare can keep the old image for a week** (see Deployment in `CLAUDE.md`). So a card image retaken after it was deployed gets its `image` in `constants.ts` bumped to `?v=<n>` (`/images/projects/coloris.webp?v=2`), and the cards ask for the new copy. On 2026-10-28 five cards were still showing their old shots that way, Coloris, isGuy and Pokémon with their Play buttons, though the server had the new ones.

@@ -32,7 +32,8 @@ export const ProjectGallery = () => {
                                     {/* The viewer goes back here, not to the board, when it was opened from here */}
                                     <Link className='gallery__card' to={`/project/${project.id}`} state={{ from: 'gallery' }}>
                                         <span className='gallery__frame'>
-                                            <ProjectImage project={project} className='gallery__image' />
+                                            {/* Said a little small on a desktop (they're up to 315px), so a 2× screen shows the copies the board already loaded, at once */}
+                                            <ProjectImage project={project} className='gallery__image' sizes='(max-width: 639px) 94vw, (max-width: 1099px) 380px, 288px' />
                                             {project === homeProjectList[0] && <span className='gallery__badge'>Newest</span>}
                                             <span className='gallery__arrow' aria-hidden>
                                                 <FiArrowUpRight />

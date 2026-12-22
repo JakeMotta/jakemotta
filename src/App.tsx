@@ -43,9 +43,11 @@ const AppContent = () => {
   // overlay's dark panel is too small to see.
   useEffect(() => {
     const duration = 30000; // 30 seconds in milliseconds
+    const degree = duration / 360;
     const start = performance.now();
     let shown = randomStartHue;
     let frame = 0;
+    let timer: number | undefined;
 
     const updateColor = (now: number) => {
       const progress = ((now - start) % duration) / duration;
@@ -55,11 +57,18 @@ const AppContent = () => {
         shown = hue;
         applyHue(hue);
       }
-      frame = requestAnimationFrame(updateColor);
+      // Sleep until just before the next degree is due, then take the first frame after it: the same colors on the
+      // same frames as asking for every frame, but without the browser preparing the other four out of five.
+      const wait = degree - ((performance.now() - start) % degree) - 4;
+      if (wait > 4) timer = window.setTimeout(() => (frame = requestAnimationFrame(updateColor)), wait);
+      else frame = requestAnimationFrame(updateColor);
     };
 
     frame = requestAnimationFrame(updateColor);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   }, [randomStartHue]);
 
   return (

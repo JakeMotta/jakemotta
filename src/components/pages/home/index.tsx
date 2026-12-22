@@ -6,6 +6,7 @@ import { useAudioStore } from '../../../store/audio';
 import { useCommonStore } from '../../../store/common';
 import { usePageMeta } from '../../../common/seo';
 import { DevlogTile, EarsTile, FeaturedTile, HeroTile, ModpackTile, NowPlayingTile, ProjectsTile } from './tiles';
+import { useCoveredTiles } from './use-covered-tiles';
 import './index.scss';
 
 // The board on its own; any other path under it is an opened tile drawn over it
@@ -33,6 +34,9 @@ export const Home = () => {
         board.toggleAttribute('inert', overlayOpen);
         board.querySelectorAll('.tile:not(.tile-now)').forEach((tile) => tile.toggleAttribute('inert', waiting));
     }, [overlayOpen, waiting]);
+
+    // Once an overlay has opened over the board, the tiles under it rest
+    useCoveredTiles(boardRef, overlayOpen, waiting, pathname);
 
     // Tell the hue cycle in App to step more lightly while an overlay is up
     useEffect(() => {

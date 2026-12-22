@@ -10,6 +10,8 @@
   <meta name="theme-color" content="#70a7c2" />
   <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <!-- Recent listens is asked for as soon as the app runs; this has the connection ready by then -->
+  <link rel="preconnect" href="https://api.listenbrainz.org" crossorigin />
 
   <!-- How a shared link looks (Open Graph for most apps, the twitter: tags for X). The app updates the title and description per page. -->
   <meta property="og:type" content="website" />

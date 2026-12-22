@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { isStreamed } from '../../../common/music';
 import { useAudioStore } from '../../../store/audio';
 import { useListenAlongStore } from '../../../store/listen-along';
-import { audioLevels } from './levels';
+import { audioLevels, setAwake } from './levels';
 
 import './index.scss';
 
@@ -32,6 +32,10 @@ const createBands = () => ({
 // How fast the adaptive range forgets: the floor creeps up toward the signal, the ceiling sinks toward it
 const FLOOR_RISE_SECONDS = 2.5;
 const CEILING_FALL_SECONDS = 4;
+
+// Once the music has stopped and the ranges have sunk to nothing (about half a minute), the loop rests: there's nothing left to move
+const SETTLED = 0.001;
+const settled = ({ ceiling, level }: Band) => ceiling < SETTLED && level < SETTLED;
 
 const ease = (dt: number, seconds: number) => 1 - Math.exp(-dt / seconds);
 
@@ -76,6 +80,9 @@ export const MusicPlayer = () => {
     const audioContext = useRef<AudioContext | null>(null);
     const analyzerNode = useRef<AnalyserNode | null>(null);
     const animationFrame = useRef<number | null>(null);
+    // Starts the analyser loop again after it has rested; set once the audio graph is built
+    const wake = useRef<() => void>(() => {});
+    const capturing = useRef(false);
     const bands = useRef(createBands());
     const vignetteRef = useRef<HTMLDivElement>(null);
     const rimRef = useRef<HTMLDivElement>(null);
@@ -87,6 +94,8 @@ export const MusicPlayer = () => {
         useAudioStore.setState({ audioElement: element });
         return () => {
             if (animationFrame.current) cancelAnimationFrame(animationFrame.current);
+            animationFrame.current = null;
+            setAwake(false);
             audioContext.current?.close();
             audioContext.current = null;
             analyzerNode.current = null;
@@ -140,7 +149,7 @@ export const MusicPlayer = () => {
             if (!analyzerNode.current || !vignette || !rim) return;
 
             // Clamp so a backgrounded tab doesn't jump the envelopes when it comes back
-            const dt = Math.min((now - lastTime) / 1000, 0.1);
+            const dt = Math.min(Math.max(now - lastTime, 0) / 1000, 0.1);
             lastTime = now;
 
             analyzerNode.current.getByteFrequencyData(data);
@@ -155,14 +164,29 @@ export const MusicPlayer = () => {
             const low = Math.round(lows * 100) / 100;
             const high = Math.round(highs * 100) / 100;
             const key = `${low}|${high}`;
-            if (key === shown) return;
+            if (key === shown) {
+                if (audioRef.current?.paused && !capturing.current && settled(bands.current.lows) && settled(bands.current.highs)) {
+                    cancelAnimationFrame(animationFrame.current);
+                    animationFrame.current = null;
+                    audioLevels.lows = 0;
+                    audioLevels.highs = 0;
+                    setAwake(false);
+                }
+                return;
+            }
             shown = key;
             // Faded in on a curve, so the quieter beats still show, as they did when the shadow itself grew
             pushOut(vignette, 24 * (1 - low), Math.sqrt(low));
             pushOut(rim, 8 * (1 - high), high);
         };
 
-        animationFrame.current = requestAnimationFrame(analyze);
+        wake.current = () => {
+            if (animationFrame.current !== null) return;
+            lastTime = performance.now();
+            animationFrame.current = requestAnimationFrame(analyze);
+            setAwake(true);
+        };
+        wake.current();
     };
 
     // While the visitor shares this tab's sound during listen-along, the vignette follows the YouTube
@@ -177,10 +201,13 @@ export const MusicPlayer = () => {
         context.resume().catch(() => {});
         const input = context.createMediaStreamSource(capture);
         input.connect(analyzer);
+        capturing.current = true;
+        wake.current();
         bands.current = createBands();
 
         return () => {
             input.disconnect();
+            capturing.current = false;
             bands.current = createBands();
         };
     }, [capture]);
@@ -232,7 +259,10 @@ export const MusicPlayer = () => {
                 ref={audioRef}
                 src={isStreamed(audioUrl) ? undefined : audioUrl}
                 // Only while it's this element's turn: the pause as a YouTube song takes over arrives after that song has started
-                onPlay={() => !isStreamed(useAudioStore.getState().audioUrl) && useAudioStore.setState({ isPlaying: true })}
+                onPlay={() => {
+                    wake.current();
+                    if (!isStreamed(useAudioStore.getState().audioUrl)) useAudioStore.setState({ isPlaying: true });
+                }}
                 onPause={() => !isStreamed(useAudioStore.getState().audioUrl) && useAudioStore.setState({ isPlaying: false })}
                 onEnded={() => !isStreamed(useAudioStore.getState().audioUrl) && playNext()}
             />

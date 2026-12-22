@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useAudioStore } from '../../../store/audio';
+import { followPlayhead } from '../../../common/playhead';
 import './index.scss';
 
 const SCALE = 1000;
@@ -9,17 +10,15 @@ const formatTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Ma
 /**
  * How far into the track we are, as a slider you can drag or arrow through to seek. Its position
  * is written in an animation loop straight onto the input, like the visualizer, not through state,
- * and only when it has moved.
+ * and only when it has moved. While the song is paused the loop rests (common/playhead.ts).
  */
 export const TrackProgress = ({ className = '' }: { className?: string }) => {
     const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
-        let frame = 0;
         let lastText = '';
         let lastFill = '';
         const draw = () => {
-            frame = requestAnimationFrame(draw);
             const input = inputRef.current;
             const media = useAudioStore.getState().media();
             if (!input || !media || input.closest('[inert]')) return;
@@ -39,8 +38,7 @@ export const TrackProgress = ({ className = '' }: { className?: string }) => {
                 lastText = text;
             }
         };
-        frame = requestAnimationFrame(draw);
-        return () => cancelAnimationFrame(frame);
+        return followPlayhead(draw);
     }, []);
 
     const seek = (event: React.ChangeEvent<HTMLInputElement>) => {

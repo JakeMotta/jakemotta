@@ -11,6 +11,20 @@
 # /projects/ inherit this unless their own .htaccess sets Options.
 Options -Indexes
 
+# How long browsers and Cloudflare may keep a file. The app's own bundles have a hash of their contents in their
+# names, so a name never changes what it holds and it can be kept for good; without this, Cloudflare gave the
+# scripts four hours, and a visitor back the next day downloaded them all again. Only names with a hash match,
+# so index.html, which a missing file is answered with, is never kept this way. The songs get the week that
+# the images already have.
+<IfModule mod_headers.c>
+	<FilesMatch "\.[0-9a-f]{8}\.(chunk\.)?(js|css)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</FilesMatch>
+	<FilesMatch "\.(mp3|wav)$">
+		Header set Cache-Control "public, max-age=604800"
+	</FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 	RewriteBase /

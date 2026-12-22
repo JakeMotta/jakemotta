@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { audioLevels } from '../music-player/levels';
+import { analyser, audioLevels, onWake } from '../music-player/levels';
 import { useAudioStore } from '../../../store/audio';
 import { isStreamed } from '../../../common/music';
 import './index.scss';
@@ -33,13 +33,15 @@ export const EqBars = ({ bars = 3, className = '' }: EqBarsProps) => {
         let frame = 0;
         const shown: string[] = [];
         const draw = () => {
-            frame = requestAnimationFrame(draw);
-            const element = ref.current;
-            // Behind an overlay the board is inert, and its bars can't be seen
-            if (!element || element.closest('[inert]')) return;
-            const children = element.children;
             const { audioUrl, isPlaying } = useAudioStore.getState();
             const pretend = isPlaying && isStreamed(audioUrl);
+            // With the music stopped and its levels settled, this draws the bars at rest and then rests too, until it's woken
+            const resting = !pretend && !analyser.awake;
+            frame = resting ? 0 : requestAnimationFrame(draw);
+            const element = ref.current;
+            // Behind an overlay the board is inert, and its bars can't be seen
+            if (!element || (!resting && element.closest('[inert]'))) return;
+            const children = element.children;
             const t = performance.now() / 1000;
             for (let i = 0; i < children.length; i++) {
                 const mix = children.length > 1 ? i / (children.length - 1) : 0;
@@ -50,8 +52,17 @@ export const EqBars = ({ bars = 3, className = '' }: EqBarsProps) => {
                 (children[i] as HTMLElement).style.transform = transform;
             }
         };
-        frame = requestAnimationFrame(draw);
-        return () => cancelAnimationFrame(frame);
+        const wake = () => {
+            if (!frame) frame = requestAnimationFrame(draw);
+        };
+        wake();
+        const stopWaking = onWake(wake);
+        const unsubscribe = useAudioStore.subscribe(wake);
+        return () => {
+            cancelAnimationFrame(frame);
+            stopWaking();
+            unsubscribe();
+        };
     }, []);
 
     return (

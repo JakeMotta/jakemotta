@@ -29,6 +29,13 @@ This file holds the rules for the whole repo. The detail lives in `docs/`:
 
 Yarn is the package manager (`yarn.lock`, and CI runs `yarn install --frozen-lockfile`).
 
+**Package security (2026-12-22).** Create React App is no longer updated, so `package.json` holds its vulnerable packages at fixed versions through `resolutions`. Don't remove one without checking Dependabot. What goes with them:
+
+- `yarn dev` runs `scripts/dev.cjs`, which adapts react-scripts to webpack-dev-server 5. Running `react-scripts start` directly fails.
+- The `ios_saf >= 11`, `safari >= 16.6` and `firefox >= 115` lines in `browserslist` keep the browsers the site already supported. Without them, refreshed browser data drops older iPhones.
+- `domutils` and `css-what` stay flagged. Their fixed versions need Node 20.19 or later, and they only read our own files during a build.
+- The `pymongo` and `dnspython` alerts are for the old scraper list in `public/projects/pistol-art/files/`. It's archive: nothing installs it, and it's pruned from the build.
+
 ```bash
 yarn dev          # CRA dev server on http://localhost:3000 (also the "dev" config in .claude/launch.json, which runs it muted)
 yarn build        # production build into build/, then scripts/prune-build.mjs strips what must not be published and scripts/write-sitemap.mjs writes build/sitemap.xml

@@ -129,6 +129,12 @@
     ],
     "projects": [
         {
+            "id": "bad-angle",
+            "title": "Bad Angle",
+            "date": "2026",
+            "description": "He never stops running and you never get a good view: a platformer about a wobbly alien and the worst camera angles I could think of."
+        },
+        {
             "id": "tapslaydie",
             "title": "TapSlayDie",
             "date": "2026",

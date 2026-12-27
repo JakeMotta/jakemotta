@@ -106,6 +106,13 @@ type ProjectDetails = Omit<HomeProject, 'id' | 'title' | 'date' | 'description'>
  * /images/projects/<id>.webp; add a new project there too. Each project's notes are in docs/projects/<id>.md.
  */
 const projectDetails: Record<string, ProjectDetails> = {
+    'bad-angle': {
+        image: '/images/projects/bad-angle.webp',
+        category: 'game',
+        tags: ['Game', 'Windows', 'Mac', 'Android'],
+        preview: 'https://badangle.jakemotta.com/',
+        download: { url: 'https://badangle.jakemotta.com/download/', label: 'Get the game', note: 'An early version, for Windows, Mac and Android.' },
+    },
     tapslaydie: {
         image: '/images/projects/tapslaydie.webp',
         category: 'game',

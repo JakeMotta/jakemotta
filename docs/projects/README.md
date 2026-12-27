@@ -4,6 +4,7 @@ Every project on the board has an entry in `src/content.json` (its name, year an
 
 | Card id | Preview | Notes |
 | --- | --- | --- |
+| `bad-angle` | live at `https://badangle.jakemotta.com/` | [bad-angle.md](bad-angle.md) |
 | `tapslaydie` | live at `https://tapslaydie.com/` | [tapslaydie.md](tapslaydie.md) |
 | `asteroids` | `/projects/asteroids/index.html` (Godot's web export) | [asteroids.md](asteroids.md) |
 | `ambii` | `/projects/ambii/story/index.html` (a hand-written story page in front of the 2018 landing page) | [ambii.md](ambii.md) |
@@ -86,6 +87,7 @@ Every game with a desktop build has a Download button in the viewer, from the en
 
 | Game | Download | Notes |
 | --- | --- | --- |
+| Bad Angle | none here: the button opens its own download page | [bad-angle.md](bad-angle.md) |
 | Asteroids | `asteroids/download/asteroids-windows.zip`, a Godot Windows export | [asteroids.md](asteroids.md) |
 | The Floor is Lava | `cs134/download/the-floor-is-lava.zip`, the original 2017 zip unchanged | [floor-is-lava.md](floor-is-lava.md) |
 | Scott Pilgrim | `cs134/download/scott-pilgrim.zip`, the compiled game packed as a runnable jar | [scott-pilgrim.md](scott-pilgrim.md) |

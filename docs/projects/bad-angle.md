@@ -11,8 +11,8 @@ The card's `preview` is the live site's address, so the viewer frames the real t
 
 ## Download
 
-Jake asked for this on 2026-12-26, so he can send friends one link to the latest version. The button opens `https://badangle.jakemotta.com/download/`, which always has the newest files, so a new version needs no change here. The files are over GitHub's 100 MB limit for one file, so they can't live in this repo.
+The framed page itself has the buttons for Windows, Mac and Android and the version number, so there's no `download` in `constants.ts` and no button in the side panel. Jake asked for this on 2026-12-27: the button that was there led to a second page. The buttons always give the newest files, and the version number is on the game's own site too, so a new version needs no change here. The files are over GitHub's 100 MB limit for one file, so they can't live in this repo. The buttons use `target="_top"`, because the files come through GitHub, which refuses to be framed.
 
 ## Card image
 
-`public/images/projects/bad-angle.webp`, cropped by hand from the game's own store picture of the ice level. It isn't in `scripts/screenshot-projects.mjs`, because the site it would shoot shows no gameplay.
+`public/images/projects/bad-angle.webp`, a picture of Noodle, the game's poster child (Jake, 2026-12-27), in the ice level, taken from the game and cropped by hand. It isn't in `scripts/screenshot-projects.mjs`, because the site it would shoot isn't the game. Raise the `?v=` in `constants.ts` when the picture changes, and make the small copy again.

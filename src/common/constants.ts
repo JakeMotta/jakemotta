@@ -107,11 +107,10 @@ type ProjectDetails = Omit<HomeProject, 'id' | 'title' | 'date' | 'description'>
  */
 const projectDetails: Record<string, ProjectDetails> = {
     'bad-angle': {
-        image: '/images/projects/bad-angle.webp',
+        image: '/images/projects/bad-angle.webp?v=2',
         category: 'game',
         tags: ['Game', 'Windows', 'Mac', 'Android'],
         preview: 'https://badangle.jakemotta.com/',
-        download: { url: 'https://badangle.jakemotta.com/download/', label: 'Get the game', note: 'An early version, for Windows, Mac and Android.' },
     },
     tapslaydie: {
         image: '/images/projects/tapslaydie.webp',
